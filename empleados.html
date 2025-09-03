@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Staatliches&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="dist/css/app.css">
+  <title>Empleados</title>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="contenedor contenido-header">
+      <h1> Listado de empleados</h1>
+      <nav class="navegacion-principal">
+        <a href="index.html">Agregar</a>
+        <a href="empleados.html">Empleados</a>
+        <a href="nomina.html">Nomina</a>
+      </nav>
+    </div>
+  </header>
+  <table id="tabla-empleados">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Posición</th>
+        <th>Género</th>
+        <th>Sueldo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Los empleados se insertarán aquí dinámicamente -->
+    </tbody>
+  </table>
+
+  <footer>
+    <p> copyright ©Jose Diaz</p>
+  </footer>
+  <script type="module" src="/dist/js/registros.js"></script>
+</body>
+
+</html>

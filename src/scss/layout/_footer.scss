@@ -1,0 +1,12 @@
+@use '../bases/variables' as v;
+@use 'sass:color';
+
+footer{
+    background-color: v.$verde;
+   padding: 1rem;
+   margin-top: 15rem;
+    p{
+        text-align: center;
+        color: v.$blanco;
+    }
+}

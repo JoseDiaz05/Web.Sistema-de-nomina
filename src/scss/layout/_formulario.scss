@@ -1,0 +1,72 @@
+@use '../bases/variables' as v;
+@use 'sass:color';
+
+.contenedor{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+     width: 95%;
+  max-width: 120rem;
+  margin: 0 auto;
+}
+h1{
+    text-align: center;
+    background-color: v.$verde;
+    padding: 10px;
+    margin-top: 0;
+}
+form {
+    
+    background-color: v.$color-form-bg;
+    padding: 2rem 3rem;
+    border-radius: v.$border-radius;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 900px;
+    
+
+    label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: v.$color-label;
+        
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+        width: 100%;
+        padding: v.$input-padding;
+        margin-bottom: 1.5rem;
+        border: 1px solid v.$color-border;
+        border-radius: 4px;
+        font-size: 1.5rem;
+        transition: border-color 0.3s ease;
+
+        &:focus {
+            outline: none;
+            border-color: v.$color-primary;
+            box-shadow: 0 0 5px v.$color-input-focus;
+        }
+    }
+
+    button {
+        background-color: v.$morado;
+        color: white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        font-size: 1.5rem;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        font-weight: 2rem;
+        
+
+        &:hover {
+            background-color: color.adjust(v.$morado, $lightness: -10%);
+        }
+
+        
+    }
+}

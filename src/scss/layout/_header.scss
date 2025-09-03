@@ -1,0 +1,58 @@
+@use '../bases/variables' as v;
+@use '../bases/mixin' as m;
+@use 'sass:color';
+
+.header {
+    background-color: v.$verde;
+    margin-bottom: 2rem;
+
+}
+
+
+.contenido-header {
+    padding: 2rem;
+
+    @include m.tablet {
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+
+    }
+
+}
+
+h1 {
+    color: v.$blanco;
+    text-align: center;
+
+    @include m.tablet {
+        text-align: left;
+        margin: 0;
+    }
+
+}
+
+
+.navegacion-principal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+
+    @include m.tablet {
+        flex-direction: row;
+    }
+
+    a {
+        color: v.$blanco;
+        font-size: 2.5rem;
+
+        &:hover,
+        &.active {
+            color: v.$amarillo;
+        }
+    }
+
+}

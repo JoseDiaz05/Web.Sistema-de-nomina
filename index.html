@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Staatliches&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="dist/css/app.css">
+    <title>Sistema de nomina</title>
+</head>
+
+<body>
+    <header class="header">
+        <div class="contenedor contenido-header">
+            <h1> Registro de nuevo empleado</h1>
+            <nav class="navegacion-principal">
+                <a href="index.html">Agregar</a>
+                <a href="empleados.html">Empleados</a>
+                <a href="nomina.html">Nomina</a>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="contenedor">
+        <form id="empleadoForm">
+            <label>
+                Nombre:
+                <input type="text" id="nombre" required />
+            </label><br><br>
+            <label>
+                Apellido:
+                <input type="text" id="apellido" required />
+            </label><br><br>
+            <label>
+                Posición:
+                <input type="text" id="posicion" required />
+            </label><br><br>
+            <label>
+                Sueldo Bruto:
+                <input type="number" id="sueldo" step="1.0" required />
+            </label><br><br>
+
+            <label for="genero">Género:</label>
+            <select id="genero" name="genero" required>
+                <option value="">--Selecciona--</option>
+                <option value="masculino">Masculino</option>
+                <option value="femenino">Femenino</option>
+            </select> <br>
+            <button type="submit">Guardar Empleado</button>
+        </form>
+    </div>
+<footer>
+    <p> copyright ©Jose Diaz</p>
+</footer>
+    <script type="module" src="dist/js/index.js"></script>
+</body>
+
+
+</html>
