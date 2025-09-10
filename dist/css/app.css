@@ -21,6 +21,7 @@ html {
 }
 
 body {
+  margin: 0;
   font-family: "Montserrat", sans-serif;
   font-style: normal;
   color: #000000;
@@ -543,27 +544,83 @@ h1 {
   background-color: rgb(51, 149.4, 255);
 }
 
-h1 {
-  text-align: center;
-  margin-bottom: 20px;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f7fa;
   color: #343a40;
+  margin: 0;
+  padding: 20px;
+}
+body h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #FFFFFF;
+  font-size: rem;
+}
+
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.controles input[type=month],
+.controles input[type=number] {
+  padding: 8px 12px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+.controles input[type=month]:focus,
+.controles input[type=number]:focus {
+  outline: none;
+  box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+  border-color: #3498db;
+}
+.controles button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  background: #3498db;
+  color: #FFFFFF;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.controles button:hover {
+  background: rgb(33.1380753138, 125.1882845188, 186.8619246862);
+}
+.controles button:disabled {
+  background: rgb(138.6359832636, 195.9581589958, 234.3640167364);
+  cursor: not-allowed;
 }
 
 table {
   width: 90%;
+  margin: 0 auto 30px;
   border-collapse: collapse;
   background: #ffffff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
 }
 table thead {
   background: #007bff;
   color: #FFFFFF;
 }
 table thead th {
-  padding: 12px;
-  font-size: 14px;
+  padding: 12px 10px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  font-weight: 600;
+  font-size: 1.5rem;
 }
 table tbody tr:nth-child(even) {
   background: hsl(216, 33.3333333333%, 100.0588235294%);
@@ -573,33 +630,93 @@ table tbody tr:hover {
 }
 table tbody tr td {
   padding: 10px;
-  border: 1px solid #ccc;
-  font-size: 14px;
-}
-
-td:nth-child(3),
-td:nth-child(4),
-td:nth-child(5),
-td:nth-child(6),
-td:nth-child(7) {
+  border-bottom: 1px solid #ccc;
+  font-size: 0.95rem;
   text-align: right;
-  font-family: monospace;
 }
-
-.positivo {
+table tbody tr td:nth-child(1), table tbody tr td:nth-child(2) {
+  text-align: left;
+}
+table tbody tr td.extraordinario {
   color: #4CB8B3;
   font-weight: bold;
 }
-
-.negativo {
+table tbody tr td.negativo {
   color: #F53756;
   font-weight: bold;
 }
 
+#nomina-extra {
+  max-width: 600px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+#nomina-extra h2 {
+  text-align: center;
+  color: #007bff;
+  margin-bottom: 20px;
+}
+#nomina-extra #lista-empleados {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+#nomina-extra #lista-empleados div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#nomina-extra #lista-empleados div label {
+  font-weight: 500;
+  color: #333;
+}
+#nomina-extra input[type=number] {
+  width: 100%;
+  margin-bottom: 15px;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+#nomina-extra input[type=number]:focus {
+  outline: none;
+  box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+  border-color: #3498db;
+}
+#nomina-extra button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  background: #3498db;
+  color: #FFFFFF;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+#nomina-extra button:hover {
+  background: rgb(33.1380753138, 125.1882845188, 186.8619246862);
+}
+
+.oculto {
+  display: none;
+}
+
+footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #343a40;
+  color: #FFFFFF;
+  text-align: center;
+  padding: 10px 0;
+  font-size: 0.9rem;
+}
+
 footer {
   background-color: #4CB8B3;
-  padding: 1rem;
-  margin-top: 15rem;
 }
 footer p {
   text-align: center;

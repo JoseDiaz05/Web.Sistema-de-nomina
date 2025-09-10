@@ -2,30 +2,89 @@
 @use '../bases/mixin' as m;
 @use 'sass:color';
 
- h1 {
+
+// RESET & BASE
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: v.$color-bg;
+  color: v.$gris;
+  margin: 0;
+  padding: 20px;
+
+  h1 {
     text-align: center;
-    margin-bottom: 20px;
-    color:v.$gris;
+    margin-bottom: 30px;
+    color: v.$blanco;
+    font-size: rem;
+  }
+}
+
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+
+  input[type="month"],
+  input[type="number"] {
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: 1px solid v.$color-border;
+    font-size: 1rem;
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 5px v.$color-input-focus;
+      border-color: v.$color-primary;
+    }
   }
 
+  button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    background: v.$color-primary;
+    color: v.$blanco;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: color.adjust(v.$color-primary, $lightness: -10%);
+    }
+
+    &:disabled {
+      background: color.adjust(v.$color-primary, $lightness: 20%);
+      cursor: not-allowed;
+    }
+  }
+}
 
 table {
   width: 90%;
+  margin: 0 auto 30px;
   border-collapse: collapse;
   background: v.$color-form-bg;
-  box-shadow: 0 2px 6px rgba(v.$negro, 0.1);
- 
+  box-shadow: 0 4px 10px rgba(v.$negro, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
 
   thead {
     background: v.$azul;
     color: v.$blanco;
-    
 
     th {
-      padding: 12px;
-      font-size: 14px;
+      padding: 12px 10px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
+      font-weight: 600;
+      font-size: 1.5rem;
     }
   }
 
@@ -41,30 +100,104 @@ table {
 
       td {
         padding: 10px;
-        border: 1px solid v.$color-border;
-        font-size: 14px;
+        border-bottom: 1px solid v.$color-border;
+        font-size: 0.95rem;
+        text-align: right;
+
+        &:nth-child(1),
+        &:nth-child(2) {
+          text-align: left;
+        }
+
+        &.extraordinario {
+          color: v.$verde;
+          font-weight: bold;
+        }
+
+        &.negativo {
+          color: v.$rojo;
+          font-weight: bold;
+        }
       }
     }
   }
 }
 
+#nomina-extra {
+  max-width: 600px;
+  margin: 0 auto;
+  background: v.$color-form-bg;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(v.$negro, 0.1);
 
-td:nth-child(3),
-td:nth-child(4),
-td:nth-child(5),
-td:nth-child(6),
-td:nth-child(7) {
-  text-align: right;
-  font-family: monospace;
+  h2 {
+    text-align: center;
+    color: v.$azul;
+    margin-bottom: 20px;
+  }
+
+  #lista-empleados {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+
+    div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      label {
+        font-weight: 500;
+        color: v.$color-label;
+      }
+    }
+  }
+
+  input[type="number"] {
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 8px 12px;
+    border: 1px solid v.$color-border;
+    border-radius: 5px;
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 5px v.$color-input-focus;
+      border-color: v.$color-primary;
+    }
+  }
+
+  button {
+   padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    background: v.$color-primary;
+    color: v.$blanco;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: color.adjust(v.$color-primary, $lightness: -10%);
+    }
+
+    
+  }
 }
 
-// Estilos para resaltar valores positivos o negativos
-.positivo {
-  color: v.$verde;
-  font-weight: bold;
+.oculto {
+  display: none;
 }
 
-.negativo {
-  color: v.$rojo;
-  font-weight: bold;
+footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: v.$gris;
+  color: v.$blanco;
+  text-align: center;
+  padding: 10px 0;
+  font-size: 0.9rem;
 }

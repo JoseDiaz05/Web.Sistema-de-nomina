@@ -1,48 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link
     href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Staatliches&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="dist/css/app.css">
-    <title>Nomina</title>
+  <title>Nomina</title>
 </head>
+
 <body>
-     <header class="header">
-        <div class="contenedor contenido-header">
-            <h1> Nomina de empleados</h1>
-            <nav class="navegacion-principal">
-                <a href="index.html">Agregar</a>
-                <a href="empleados.html">Empleados</a>
-                <a href="nomina.html">Nomina</a>
-            </nav>
-        </div>
-    </header>
-    
-    <div class="contenedor" >
-  <table id="tabla-nomina" >
-    <thead>
-      <tr>
-        <th>Nombre</th>
-        <th>Apellido</th>
-        <th>Sueldo Bruto</th>
-        <th>AFP (2.87%)</th>
-        <th>SFS (3.04%)</th>
-        <th>ISR</th>
-        <th>Sueldo Neto</th>
-      </tr>
-    </thead>
-    <tbody>
-      <!-- Nómina generada dinámicamente -->
-    </tbody>
-  </table>
+  <header class="header">
+    <div class="contenedor contenido-header">
+      <h1> Nomina de empleados</h1>
+      <nav class="navegacion-principal">
+        <a href="index.html">Agregar</a>
+        <a href="empleados.html">Empleados</a>
+        <a href="nomina.html">Nomina</a>
+      </nav>
+    </div>
+  </header>
+
+   
+  <div class="controles" id="controles-principal">
+    <input type="month" id="filtro-mes" />
+    <button id="btn-generar">Generar Nómina</button>
+    <button id="btn-filtrar">Filtrar Nómina</button>
+    <button id="btn-exportar">Exportar Excel</button>
+    <button id="btn-iniciar-extra">Realizar Nómina Extraordinaria</button>
+  </div>
+
+  <div id="contenido-principal">
+    <table id="tabla-nomina">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Sueldo Bruto</th>
+          <th>AFP (2.87%)</th>
+          <th>SFS (3.04%)</th>
+          <th>ISR</th>
+          <th>Sueldo Neto</th>
+          <th>Extraordinario</th>
+          <th>Total a pagar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Nómina generada dinámicamente -->
+      </tbody>
+    </table>
+  </div>
+
+  <div id="nomina-extra" class="oculto">
+    <h2>Nómina Extraordinaria</h2>
+    <div id="lista-empleados"></div>
+    <input type="number" id="monto-extra" placeholder="Monto extraordinario" />
+    <button id="btn-nomina-extra">Nómina Extraordinaria</button>
+    <button id="btn-cancelar-extra">Cancelar</button>
   </div>
   <footer>
     <p> copyright ©Jose Diaz</p>
-</footer>
-
-  <script type="module" src="/dist/js/nomina.js" ></script>
+  </footer>
+<script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+  <script type="module" src="/dist/js/nomina.js"></script>
 </body>
+
 </html>
